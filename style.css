@@ -1,0 +1,36 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #77c8eb;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    text-align: left;
+    margin-bottom: 40px;
+    flex-direction: row;
+}
+
+.header img {
+    margin-right: 10px;
+    margin-bottom: -6px;
+    height: 35px;
+    width: 35px;
+}
+
+.header h1 {
+    color: azure;
+    -webkit-text-stroke: 1px #6d6f70;
+}
