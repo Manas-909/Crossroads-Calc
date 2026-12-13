@@ -19,7 +19,6 @@ body {
 .header {
     display: flex;
     text-align: left;
-    margin-bottom: 50px;
     margin-top: 20px;
     flex-direction: row;
 }
@@ -37,10 +36,36 @@ body {
     -webkit-text-stroke: 1px #6d6f70;
 }
 
-.crossroads-timeline img {
+.crossroads-timeline {
+    position: relative;
+    margin-bottom: 40px;
+    border: 1px solid #6d6f70;
+    overflow: hidden;
+}
+
+.clouds {
     width: 100%;
     height: 100%;
-    border: 1px solid #28292a;
-    border-radius: 10px;
-    margin-bottom: 40px;
+    top: 50px;
+    left: 0px;
+    z-index: 1;
 }
+
+.train {
+    width: 50%;
+    height: auto;
+    bottom: 7px;
+    left: 0px;
+    z-index: 2;
+    position: absolute;
+}
+
+.station {
+    width: 100%;
+    height: auto;
+    bottom: 0;
+    left: 0px;
+    z-index: 3;
+    position: absolute;
+}
+
