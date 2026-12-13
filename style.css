@@ -20,6 +20,7 @@ body {
     display: flex;
     text-align: left;
     margin-top: 20px;
+    margin-bottom: 40px;
     flex-direction: row;
 }
 
@@ -39,33 +40,25 @@ body {
 .crossroads-timeline {
     position: relative;
     margin-bottom: 40px;
-    border: 1px solid #6d6f70;
-    overflow: hidden;
-}
-
-.clouds {
-    width: 100%;
-    height: 100%;
-    top: 50px;
-    left: 0px;
-    z-index: 1;
+    margin-top: 10px;
 }
 
 .train {
-    width: 50%;
-    height: auto;
-    bottom: 7px;
-    left: 0px;
+    overflow: hidden;
+    border: 2px solid #030e14;
+    width: 48%;
+    height: 12%;
+    top: 50%;
+    left: 7%;
     z-index: 2;
     position: absolute;
 }
 
 .station {
+    border: 2px solid #030e14;
     width: 100%;
     height: auto;
-    bottom: 0;
-    left: 0px;
-    z-index: 3;
-    position: absolute;
+    z-index: 1;
+    position: relative;
 }
 
