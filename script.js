@@ -24,6 +24,7 @@ const prizes = [
 ];
 
 const prizesGrid = document.getElementById("prizes-grid");
+const tickets_per_hour = 10;
 
 function showPrizes() {
     prizesGrid.innerHTML = "";
@@ -60,3 +61,80 @@ function showPrizes() {
 }
 
 showPrizes();
+
+function addPrize(id) {
+    const prize = prizes.find(item => item.id === id);
+
+    prize.quantity++;
+
+    updateContols(prize);
+    calculateTotal();
+}
+
+function removePrize(id) {
+    const prize = prizes.find(item => item.id === id);
+
+    prize.quantity--;
+
+    updateContols(prize);
+    calculateTotal();
+}
+
+function updateContols(prize) {
+    const controls = document.getElementById(`controls-${prize.id}`);
+
+    if (prize.quantity === 0) {
+        controls.innerHTML = `
+            <button class="add-button" onclick="addPrize(${prize.id})">
+                + Add
+            <button>
+        `;
+    } else {
+        controls.innerHTML = `
+            <button class="add-button" onclick="addPrize(${prize.id})">
+                + Add
+            <button>
+
+            <input type="number" class="quantity-input" min="0" step="1"
+                value="${prize.quantity}"
+                onfocus="this.select()"
+                onkeydown="blockBadKeys(event)"
+                oninput="setQuantity(${prize.id}, this.value)"
+                onchange="finishedQuantity(${prize.id})"
+
+            <button class="quantity-button" onclick="addPrize(${prize.id})">
+                +
+            </button>
+        `;
+    }
+}
+
+function finishedQuantity(id) {
+    const prize = prizes.find(item => item.id === id)
+
+    updateContols(prize);
+    calculateTotal();
+}
+
+function calculateTotal () {
+    let totalTickets = 0;
+
+    prizes.forEach(prize => {
+        totalTickets += prize.tickets * prize.quantity;
+    });
+
+    const requiredHours = totalTickets / tickets_per_hour;
+
+    const approvedHours = Number(
+        document.getElementById("approved-hours").value
+    ) || 0;
+
+    const remainingHours = Math.max(0, requiredHours - approvedHours);
+
+    document.getElementById("total-tickets").textContent = totalTickets;
+    document.getElementById("required-hours").textContent = `${requiredHours.toFixed(1)} hours`;
+    document.getElementById("remaining-hours").textContent = `${remainingHours.toFixed(1)} hours`;
+
+    const resultBox = document.querySelector(".calc-rslt");
+    resultBox.classList.toggle("goal-reached", totalFragments > 0 && remainingHours === 0);
+}
