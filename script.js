@@ -71,6 +71,21 @@ function addPrize(id) {
     calculateTotal();
 }
 
+function updateTickets(id, newValue) {
+    const prize = prizes.find(item => item.id === id)
+
+    prize.tickets = Math.max(0, Math.floor(Number(newValue)) || 0);
+
+    calculateTotal();
+}
+
+function resetEmptyTickets(input, id) {
+    if (input.value === "") {
+        const prize = prizes.find(item => item.id === id);
+        input.value = prize.tickets;
+    }
+}
+
 function removePrize(id) {
     const prize = prizes.find(item => item.id === id);
 
@@ -131,10 +146,10 @@ function calculateTotal () {
 
     const remainingHours = Math.max(0, requiredHours - approvedHours);
 
-    document.getElementById("total-tickets").textContent = totalTickets;
-    document.getElementById("required-hours").textContent = `${requiredHours.toFixed(1)} hours`;
+    document.getElementById("tickets-required").textContent = totalTickets;
+    document.getElementById("hours-required").textContent = `${requiredHours.toFixed(1)} hours`;
     document.getElementById("remaining-hours").textContent = `${remainingHours.toFixed(1)} hours`;
 
     const resultBox = document.querySelector(".calc-rslt");
-    resultBox.classList.toggle("goal-reached", totalFragments > 0 && remainingHours === 0);
+    resultBox.classList.toggle("goal-reached", totalTickets > 0 && remainingHours === 0);
 }
