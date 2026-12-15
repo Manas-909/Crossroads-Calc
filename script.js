@@ -29,35 +29,52 @@ const tickets_per_hour = 10;
 function showPrizes() {
     prizesGrid.innerHTML = "";
 
-    prizes.forEach(prize => {
-        const card = document.createElement("div");
-        card.classList.add("prize-card");
+    for (let i = 0; i < prizes.lenght; i += 3) {
+        const carriage = document.createElement("div");
+        carriage.classList.add("carriage");
 
-        card.innerHTML = `
-            <img src="${prize.image}" alt="${prize.name}" class="prize-image">
+        const roof = document.createElement("div");
+        roof.classList.add("carriage-roof");
+        carriage.appendChild(roof);
 
-            <div class="prize-info">
-                <h3>${prize.name}</h3>
+        const body = document.createElement("div");
+        body.classList.add("carriage-body");
+        carriage.appendChild(body);
 
-                <p class="prize-price">
-                    <img src="assets/crossroads-logo.webpf" alt="image" class="tickets-icon">
-                    <input type="number" class="ticket-input" min="0" step="1"
-                        value="${prize.tickets}"
-                        oninput="updateTickets(${prize.id}, this.value)"
-                        onblur="resetEmptyTickets(this, ${prize.id})">
-                </p>
+        prizes.slice(i, i + 3).forEach(prize => {
+            const card = document.createElement("div");
+            card.classList.add("prize-card");
 
-                <div class="prize-controls" id="controls-${prize.id}">
-                    <button class="add-btn" onclick="addPrize(${prize.id})">
-                        + ADD
-                    </button>
+            card.innerHTML = `
+                <img src="${prize.image}" alt="${prize.name}" class="prize-image">
+
+                <div class="prize-info">
+                    <h3>${prize.name}</h3>
+
+                    <p class="prize-price">
+                        <img src="assets/crossroads-logo.webpf" alt="image" class="tickets-icon">
+                        <input type="number" class="ticket-input" min="0" step="1"
+                            value="${prize.tickets}"
+                            oninput="updateTickets(${prize.id}, this.value)"
+                            onblur="resetEmptyTickets(this, ${prize.id})">
+                    </p>
+
+                    <div class="prize-controls" id="controls-${prize.id}">
+                        <button class="add-btn" onclick="addPrize(${prize.id})">
+                            + ADD
+                        </button>
+                    </div>
                 </div>
-            </div>
-        
-        `;
+            
+            `;
 
-        prizesGrid.appendChild(card);
-    })
+            body.appendChild(card);
+        });
+
+        prizesGrid.appendChild(carriage);
+
+    }
+    
 }
 
 showPrizes();
