@@ -41,6 +41,7 @@ body {
     position: relative;
     margin-bottom: 45px;
     margin-top: 10px;
+    filter: drop-shadow(0 8px 12px rgba(57, 56, 56, 0.50));
 }
 
 .train {
@@ -96,4 +97,19 @@ body {
     color: aliceblue;
     font-size: 35px;
     margin-bottom: 30px;
+}
+
+.carriage {
+    position: relative;
+    filter: drop-shadow(0 5px 12px rgba(32, 32, 32, 0.3));
+}
+
+.carriage-roof {
+    height: 28px;
+    background-color: rgb(203, 219, 252);
+    border: 2px solid #363636;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    z-index: 3;
 }
