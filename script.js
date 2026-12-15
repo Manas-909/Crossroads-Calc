@@ -3,7 +3,7 @@ const prizes = [
         id: 1,
         name: "guak grant",
         tickets: 20,
-        image: "assets/guaks_grant.webp",
+        image: "assetss/guaks_grant.webp",
         quantity: 0
     },
     {
@@ -23,7 +23,7 @@ const prizes = [
 
 ];
 
-const prizesGrid = document.getElementById("prizes-grid");
+const prizesGrid = document.getElementById("prize-grid");
 const tickets_per_hour = 10;
 
 function showPrizes() {
@@ -40,7 +40,7 @@ function showPrizes() {
                 <h3>${prize.name}</h3>
 
                 <p class="prize-price">
-                    <img src="assets/crossroads-logo.webp" alt="" class="tickets-icon">
+                    <img src="assets/crossroads-logo.webpf" alt="image" class="tickets-icon">
                     <input type="number" class="ticket-input" min="0" step="1"
                         value="${prize.tickets}"
                         oninput="updateTickets(${prize.id}, this.value)"
