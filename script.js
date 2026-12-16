@@ -130,8 +130,8 @@ function updateContols(prize) {
         `;
     } else {
         controls.innerHTML = `
-            <button class="add-button" onclick="addPrize(${prize.id})">
-                + Add
+            <button class="add-button" onclick="removePrize(${prize.id})">
+                -
             <button>
 
             <input type="number" class="quantity-input" min="0" step="1"
@@ -146,6 +146,20 @@ function updateContols(prize) {
             </button>
         `;
     }
+}
+
+function blockBadKeys(event) {
+    if (["-", "+", "e", "E"].includes(event.key)) {
+        event.preventDefault();
+    }
+}
+
+function setQuantity(id, newValue) {
+    const prize = prizes.find(item => item.id === id);
+
+    prize.quantity = Math.max(0, Math.floor(Number(newValue)) || 0);
+
+    calculateTotal();
 }
 
 function finishedQuantity(id) {
@@ -177,3 +191,11 @@ function calculateTotal () {
     const resultBox = document.querySelector(".calc-rslt");
     resultBox.classList.toggle("goal-reached", totalTickets > 0 && remainingHours === 0);
 }
+
+const approvedInput = document.getElementById("approved-hours");
+
+approvedInput.addEventListener("keydown", event => {
+    if (["-", "+", "e", "E"].includes(event.key)) {
+        event.preventDefault();
+    }
+});
