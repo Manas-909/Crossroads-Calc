@@ -29,7 +29,7 @@ const tickets_per_hour = 10;
 function showPrizes() {
     prizesGrid.innerHTML = "";
 
-    for (let i = 0; i < prizes.lenght; i += 3) {
+    for (let i = 0; i < prizes.length; i += 3) {
         const carriage = document.createElement("div");
         carriage.classList.add("carriage");
 

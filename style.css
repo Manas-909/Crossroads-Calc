@@ -68,29 +68,32 @@ body {
 }
 
 .prize-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
 }
 
 .prize-card {
-    border-color: #77c8eb;
-    border: 1px solid #363636;
+    margin-top: 8px;
+    max-width: 180px;
+    position: relative;
+    border: 2px solid #040606;
+    border-radius: 12px 12px 6px 6px;
     overflow: hidden;
-
     display: flex;
     flex-direction: column;
+    background: rgb(250, 232, 180);
 }
 
 .prize-image {
     width: 100%;
-    height: 190px;
+    height: 160px;
     object-fit: contain;
     object-position: center;
     padding: 8px;
     display: block;
-    border-bottom: 2px solid #363636;
-    background-color: #040606;
+    border-bottom: 1px solid #363636;
+    background-color: #5fcde4;
 }
 
 .prizes h2 {
@@ -105,11 +108,25 @@ body {
 }
 
 .carriage-roof {
-    height: 28px;
-    background-color: rgb(203, 219, 252);
-    border: 2px solid #363636;
-    border-bottom: none;
+    height: 35px;
+    background: linear-gradient(180deg, #ffffff 0%, #cbdbfc 100%);
+    border: 3px solid #1a1a1a;
+    border-bottom: 2px solid #535353;
     border-radius: 10px 10px 0 0;
     position: relative;
     z-index: 3;
+}
+
+.carriage-body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 180px));
+    justify-content: center;
+    gap: 80px;
+    padding: 18px 16px 20px;
+    background: linear-gradient(180deg, #9f6043 0%, #bd7756 5%, #f3b65a 7%, #f3b65a 97%, #bd7756 98%, #bd7756 100%);
+    border: 3px solid #1a1a1a;
+    border-radius: 0 0 10px 10px;
+    border-top: none;
+    position: relative;
+    z-index: 2;
 }
