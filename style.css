@@ -135,6 +135,8 @@ body {
 }
 
 .prize-info {
+    box-sizing: border-box;
+    min-width: 0;
     background: #fff6d8;
     color: #1a1a1a;
     padding: 12px;
@@ -163,7 +165,9 @@ body {
 }
 
 .ticket-input {
+    box-sizing: border-box;
     width: 64px;
+    min-width: 0;
     padding: 4px 6px;
     border: 2px solid #1a1a1a;
     border-radius: 6px;
@@ -191,12 +195,17 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
 }
 
 .quantity-button {
-    background-color: #dddddd;
+    margin-top: 2px;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    background-color: #f7f6f6;
     color: #1c1c1c;
-    border: none;
+    border: 1px solid #040606;
     border-radius: 10px;
     padding: 5px 10px;
     font-size: 17px;
@@ -205,15 +214,15 @@ body {
 }
 
 .quantity-input {
+    margin-top: 2px;
     width: 64px;
     padding: 6px 4px;
     text-align: center;
     font-size: 17px;
     font-weight: 600;
-    color: #dddddd;
-    background-color: #ecec94;
-    border: none;
-    border-radius: 20px;
-    -moz-appearance: textfield;
-    appearance: textfield;
+    padding: 4px 6px;
+    border: 2px solid #1a1a1a;
+    border-radius: 6px;
+    color: #1a1a1a;
+    font: inherit;
 }

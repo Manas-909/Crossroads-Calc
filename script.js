@@ -68,7 +68,7 @@ function showPrizes() {
 
                     <div class="prize-controls" id="controls-${prize.id}">
                         <button class="add-btn" onclick="addPrize(${prize.id})">
-                            + ADD
+                            + Add
                         </button>
                     </div>
                 </div>
@@ -125,14 +125,14 @@ function updateContols(prize) {
     if (prize.quantity === 0) {
         controls.innerHTML = `
             <button class="add-btn" onclick="addPrize(${prize.id})">
-                + ADD
-            <button>
+                + Add
+            </button>
         `;
     } else {
         controls.innerHTML = `
             <button class="quantity-button" onclick="removePrize(${prize.id})">
                 -
-            <button>
+            </button>
 
             <input type="number" class="quantity-input" min="0" step="1"
                 value="${prize.quantity}"
