@@ -172,10 +172,6 @@ body {
     font: inherit;
 }
 
-.prize-controls {
-    margin-top: auto;
-}
-
 .add-btn {
     width: 100%;
     padding: 8px;
@@ -189,4 +185,35 @@ body {
 
 .add-btn:hover {
     background: #e8effd;
+}
+
+.prize-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-button {
+    background-color: #dddddd;
+    color: #1c1c1c;
+    border: none;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.quantity-input {
+    width: 64px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #dddddd;
+    background-color: #ecec94;
+    border: none;
+    border-radius: 20px;
+    -moz-appearance: textfield;
+    appearance: textfield;
 }

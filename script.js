@@ -25,7 +25,7 @@ const prizes = [
         name: "Aula keyboard",
         tickets: 30,
         image: "assets/aula-f75-keyboard.webp",
-        quantity: 20
+        quantity: 0
     },
 
 ];
@@ -124,13 +124,13 @@ function updateContols(prize) {
 
     if (prize.quantity === 0) {
         controls.innerHTML = `
-            <button class="add-button" onclick="addPrize(${prize.id})">
-                + Add
+            <button class="add-btn" onclick="addPrize(${prize.id})">
+                + ADD
             <button>
         `;
     } else {
         controls.innerHTML = `
-            <button class="add-button" onclick="removePrize(${prize.id})">
+            <button class="quantity-button" onclick="removePrize(${prize.id})">
                 -
             <button>
 
@@ -139,7 +139,7 @@ function updateContols(prize) {
                 onfocus="this.select()"
                 onkeydown="blockBadKeys(event)"
                 oninput="setQuantity(${prize.id}, this.value)"
-                onchange="finishedQuantity(${prize.id})"
+                onchange="finishedQuantity(${prize.id})">
 
             <button class="quantity-button" onclick="addPrize(${prize.id})">
                 +
