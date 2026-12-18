@@ -48,12 +48,22 @@ function showPrizes() {
         body.classList.add("carriage-body");
         carriage.appendChild(body);
 
-        prizes.slice(i, i + 3).forEach(prize => {
+        prizes.slice(i, i + 3).forEach(prize => { 
             const card = document.createElement("div");
             card.classList.add("prize-card");
 
             card.innerHTML = `
-                <img src="${prize.image}" alt="${prize.name}" class="prize-image">
+                <div class="prize-window">
+                    <img src="${prize.image}" alt="${prize.name}" class="prize-image">
+
+                    <div class="window-shutter">
+                        <div class="shutter-slats"></div>
+                        <div class="shutter-handle">
+                            <span class="handle-bar"></span>
+                        </div>
+                    </div>
+                    
+                </div>
 
                 <div class="prize-info">
                     <h3>${prize.name}</h3>
@@ -76,6 +86,7 @@ function showPrizes() {
             `;
 
             body.appendChild(card);
+            updateContols(prize)
         });
 
         prizesGrid.appendChild(carriage);
@@ -85,6 +96,14 @@ function showPrizes() {
 }
 
 showPrizes();
+
+let allOpen = false;
+function toggleAllCards() {
+allOpen = !allOpen;
+document.querySelectorAll(".prize-card").forEach(card => {
+    card.classList.toggle("is-open", allOpen);
+});
+}
 
 function addPrize(id) {
     const prize = prizes.find(item => item.id === id);
@@ -121,29 +140,32 @@ function removePrize(id) {
 
 function updateContols(prize) {
     const controls = document.getElementById(`controls-${prize.id}`);
+    if (!controls) return;
 
     if (prize.quantity === 0) {
         controls.innerHTML = `
-            <button class="add-btn" onclick="addPrize(${prize.id})">
+            <button class="add-btn" type="button" onclick="addPrize(${prize.id})">
                 + Add
             </button>
         `;
     } else {
         controls.innerHTML = `
-            <button class="quantity-button" onclick="removePrize(${prize.id})">
-                -
-            </button>
+            <div class="quantity-group">
+                <button class="quantity-button" onclick="removePrize(${prize.id})">
+                    -
+                </button>
 
-            <input type="number" class="quantity-input" min="0" step="1"
-                value="${prize.quantity}"
-                onfocus="this.select()"
-                onkeydown="blockBadKeys(event)"
-                oninput="setQuantity(${prize.id}, this.value)"
-                onchange="finishedQuantity(${prize.id})">
+                <input type="number" class="quantity-input" min="0" step="1"
+                    value="${prize.quantity}"
+                    onfocus="this.select()"
+                    onkeydown="blockBadKeys(event)"
+                    oninput="setQuantity(${prize.id}, this.value)"
+                    onchange="finishedQuantity(${prize.id})">
 
-            <button class="quantity-button" onclick="addPrize(${prize.id})">
-                +
-            </button>
+                <button class="quantity-button" onclick="addPrize(${prize.id})">
+                    +
+                </button>
+            </div>
         `;
     }
 }

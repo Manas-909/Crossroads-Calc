@@ -17,6 +17,7 @@ body {
 }
 
 .header {
+    user-select: none;
     display: flex;
     text-align: left;
     margin-top: 20px;
@@ -79,10 +80,25 @@ body {
     margin-top: 8px;
     max-width: 180px;
     position: relative;
+    display: flex;
+    flex-direction: column;
     border: 2px solid #040606;
     border-radius: 12px 12px 6px 6px;
     overflow: hidden;
     background: rgb(250, 232, 180);
+}
+
+.prize-window {
+    position: relative;
+    width: 100%;
+    height: 205px;
+    background: linear-gradient(135deg, #8fe3f2 0%, #5fcde4 60%, #308ca3 100%);
+    border-bottom: 3px solid #222034;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
 .prize-image {
@@ -93,7 +109,77 @@ body {
     padding: 8px;
     display: block;
     border-bottom: 1px solid #363636;
-    background-color: #5fcde4;
+    background-color: #ffffff;
+}
+
+.prize-card.is-open .prize-image,
+.prize-card .prize-image {
+  transition: transform 0.3s ease;
+}
+
+.prize-card.is-open .window-shutter,
+.prize-card .window-shutter {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.prize-card.is-open .prize-image,
+.prize-card:hover .prize-image {
+    transform: scale(1.08);
+}
+
+.prize-card.is-open .window-shutter,
+.prize-card:hover .window-shutter {
+    transform: translateY(-100%);
+}
+
+.window-shutter {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: linear-gradient(180deg, #9b5c3e 0%, #8f563b 45%, #6a3c26 100%);
+    border-bottom: 4px solid #222034;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 12px;
+    transform: translateY(0);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shutter-slats {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.3) 0px,
+        rgba(0, 0, 0, 0.3) 2px,
+        transparent 2px,
+        transparent 13px,
+        rgba(255, 255, 255, 0.14) 13px,
+        rgba(255, 255, 255, 0.14) 14px
+    );
+    pointer-events: none;
+}
+
+.shutter-handle {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.handle-bar {
+    width: 50px;
+    height: 7px;
+    background: linear-gradient(180deg, #fae8b4 0%, #e0b65a 50%, #8f563b 100%);
+    border: 1px solid #222034;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
 .prizes h2 {
@@ -217,7 +303,7 @@ body {
 }
 
 .quantity-input {
-    margin-top: 8px;
+    margin-top: 12px;
     width: 30%;
     height: min-content;
     padding: 6px 4px;
