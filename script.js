@@ -103,6 +103,8 @@ allOpen = !allOpen;
 document.querySelectorAll(".prize-card").forEach(card => {
     card.classList.toggle("is-open", allOpen);
 });
+const btn = document.getElementById("btnToggleAll");
+btn.textContent = allOpen ? "Close all" : "Open all";
 }
 
 function addPrize(id) {
