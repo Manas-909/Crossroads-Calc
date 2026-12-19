@@ -304,7 +304,7 @@ body {
 }
 
 .add-btn:hover {
-    background: #e8effd;
+    background: #ffefe7;
 }
 
 .prize-controls {
@@ -418,11 +418,17 @@ body {
     box-shadow: 6px 6px 0 #e2bba8;
     box-sizing: border-box;
     flex: 0 1 64px;
-    width: 70px;
+    width: 40px;
     height: 20;
     padding: 4px 6px;
     font-size: 17px;
     font-weight: 600;
+}
+
+.input-group input::-webkit-outer-spin-button,
+.input-group input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .calc-rslt {
@@ -433,9 +439,13 @@ body {
 }
 
 .calc-rslt h1 {
-    padding-left: 5px;
+    padding-left: 7px;
     box-shadow: 10px 10px 0 #e2bba8;
     width: fit-content;
     margin-left: 8px;
     background-color: #e2bba8;
+}
+
+.calc-left {
+    width: 50%;
 }
