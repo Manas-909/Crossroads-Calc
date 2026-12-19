@@ -4,6 +4,13 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: "Gidole";
+    src: url("./assets/Gidole-Regular.ttf") format("ttf");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
 body {
     background-color: #77c8eb;
     font-family: Arial, sans-serif;
@@ -316,7 +323,6 @@ body {
     width: 38px;
     height: 38px;
     margin: 0;
-    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -341,7 +347,6 @@ body {
     text-align: center;
     font-size: 17px;
     font-weight: 600;
-    padding: 4px 6px;
     border: 2px solid #1a1a1a;
     border-radius: 6px;
     color: #1a1a1a;
@@ -353,19 +358,71 @@ body {
     isolation: isolate;
     overflow: hidden;
     height: 350px;
-    display: flex;
-    flex-direction: column;
     margin-top: 50px;
     background: linear-gradient(180deg, rgb(239, 228, 219) 0%, rgb(239, 228, 219) 3%, whitesmoke 5%, whitesmoke 45%, #ebf1ff 55%, #ebf1ff 75%, whitesmoke 85%, whitesmoke 95%, rgb(239, 228, 219) 97%, rgb(239, 228, 219) 100%);
-    padding: 10px;
+    padding: 20px;
     border: 2px solid #040606;
 }
 
 .calc-columns::before {
     content: "";
     position: absolute;
-    inset: 10px 300px 10px 0;
+    inset: 10px 410px 10px 0;
     z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M3 3H27L3 27Z' fill='%23f3dccf' fill-opacity='.42'/%3E%3Cpath d='M27 3V27H3Z' fill='%23d5dee3' fill-opacity='.10'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M3 3H27L3 27Z' fill='%23f3dccf' fill-opacity='.32'/%3E%3Cpath d='M27 3V27H3Z' fill='%23d5dee3' fill-opacity='.10'/%3E%3C/svg%3E");
     background-size: 30px 30px;
+}
+
+.calc span,
+.calc h1,
+.calc h2 {
+    color: #242f40;
+}
+
+.calc h2 {
+    font-family: "Gidole";
+    font-size: 35px;
+}
+
+.calc-var {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #55555a;
+    color: #cccccc;
+}
+
+.calc-var span {
+    color: #242f40;
+    font-weight: bold;
+}
+
+.input-group {
+    margin-top: 25px;
+}
+
+.input-group label{
+    color: #242f40;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.input-group input {
+    color: #242f40;
+    box-sizing: border-box;
+    flex: 0 1 64px;
+    width: 125px;
+    height: 20;
+    margin: 0;
+    padding: 4px 6px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.calc-rslt {
+    font-size: 20px;
+    font-weight: bold;
+    color: #242f40;
+    margin-top: 30px;
 }
