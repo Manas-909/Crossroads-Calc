@@ -354,6 +354,8 @@ body {
 }
 
 .calc-columns {
+    display: flex;
+    justify-content: space-between;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -446,6 +448,36 @@ body {
     background-color: #e2bba8;
 }
 
+.calc-right,
 .calc-left {
-    width: 50%;
+    width: 49%;
+}
+
+.calc-right {
+    border: 1px solid #040606;
+}
+
+.calendar-header {
+    border: 1px solid #040606;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.calc-nav {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    background-color: #f9db9a;
+    color: #232323;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.calc-nav:hover:not(:disabled) {
+    background-color: #f8eaca;
 }

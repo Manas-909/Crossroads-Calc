@@ -56,6 +56,35 @@
                         <h1 id="remaining-hours">0 hours</h1>
                     </div>
                 </div>
+                <div class="calc-right">
+                    <h2>Per Day</h2>
+
+                    <div class="per-day">
+                        <span id="hours-per-day">0.0</span>
+                        <span class="per-day-unit"> hours / day</span>
+                    </div>
+
+                    <p class="per-day-note"><span id="days-to-code">0</span> days to code</p>
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button type="button" class="calc-nav" id="prev-month" aria-label="Previous month">&lt;</button>
+
+                            <h3 id="calendar-title"></h3>
+
+                            <button type="button" class="calc-nav" id="next-month" aria-label="Next month">&gt;</button>
+                        </div>
+
+                        <p class="calendar-hint" id="calendar-hint" aria-live="polite">
+                            Choose a start date and an end date.
+                        </p>
+
+                        <div class="calendar-weekdays">
+                            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                        </div>
+
+                        <div class="calendar-grid" id="calendar-grid"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
