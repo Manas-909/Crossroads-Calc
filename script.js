@@ -223,3 +223,28 @@ approvedInput.addEventListener("keydown", event => {
         event.preventDefault();
     }
 });
+
+const crossroads_start = new Date("2026-11-01T00:00:00");
+const crossroads_end = new Date("2027-02-28T23:59:59");
+const DAY_MS = 1000 * 60 * 60 * 24;
+let selectedStart = null;
+let selectedEnd = null;
+let choosingEnd = false;
+
+let viewDate = new Date()
+viewDate.setDate(1);
+viewDate.setHours(0, 0, 0, 0);
+
+function updateCrossroadsStatus() {
+    const now = new Date();
+
+    const totalMs = crossroads_end - crossroads_start;
+    const elapsedMs = now - crossroads_start;
+
+    const daysLeft = Math.max(0, Math.ceil((crossroads_end - now) / DAY_MS));
+
+    const percent = Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100));
+
+    document.getElementById("days-remaining").textContent = daysLeft;
+    document.getElementById("progress-label").textContent = `${percent.toFixed(0)}% of Crossroads complete`;
+}
