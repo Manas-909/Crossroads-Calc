@@ -458,18 +458,16 @@ body {
 }
 
 .calendar-header {
-    border: 1px solid #040606;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 12px;
 }
 
 .calc-nav {
+    margin-top: 8px;
     width: 32px;
     height: 32px;
     flex-shrink: 0;
-    border: 1px solid #1a1a1a;
+    border: 1px solid #b9b9b9;
     border-radius: 8px;
     background-color: #f9db9a;
     color: #232323;
@@ -480,4 +478,21 @@ body {
 
 .calc-nav:hover:not(:disabled) {
     background-color: #f8eaca;
+}
+
+.calc-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.per-day {
+    margin-top: 10px;
+    margin-left: 6px;
+    font-weight: bold;
+}
+
+.per-day-note {
+    margin-left: 6px;
+    margin-top: 5px;
+    font-weight: bold;
 }
