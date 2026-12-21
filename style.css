@@ -359,7 +359,7 @@ body {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    height: 350px;
+    height: 570px;
     margin-top: 50px;
     background: linear-gradient(180deg, rgb(239, 228, 219) 0%, rgb(239, 228, 219) 3%, whitesmoke 5%, whitesmoke 45%, #ebf1ff 55%, #ebf1ff 75%, whitesmoke 85%, whitesmoke 95%, rgb(239, 228, 219) 97%, rgb(239, 228, 219) 100%);
     padding: 20px;
@@ -453,20 +453,28 @@ body {
     width: 49%;
 }
 
-.calc-right {
-    border: 1px solid #040606;
+.calc-left {
+    padding-right: 14px;
+    border-right: 2px solid #bd917a;
 }
 
 .calendar-header {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    text-align: center;
+    font-size: 20px;
 }
 
 .calc-nav {
-    margin-top: 8px;
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
     border: 1px solid #b9b9b9;
     border-radius: 8px;
     background-color: #f9db9a;
@@ -482,17 +490,76 @@ body {
 
 .calc-nav:disabled {
     opacity: 0.35;
-    cursor: default;
+    cursor: not-allowed;
+}
+
+.calendar-hint {
+    min-height: 2.8em;
+    margin: 8px 0 12px;
+    color: #52636d;
+    font-size: 14px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #52636d;
+}
+
+.cal-day {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #c4cfd4;
+    border-radius: 6px;
+    background: #fff;
+    color: #172b3d;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cal-day.clickable:hover {
+    border-color: #172b3d;
+    background: #d5dee3;
+}
+
+.cal-day.unavailable {
+    background: #f1f1f1;
+    color: #a5adb1;
+    cursor: not-allowed;
+}
+
+.cal-day.coding {
+    border-color: #769eaa;
+    background: #d5dee3;
+    font-weight: 700;
+}
+
+.cal-day.range-edge {
+    border-color: #172b3d;
+    background: #f3dccf;
 }
 
 .per-day {
     margin-top: 10px;
-    margin-left: 6px;
-    font-weight: bold;
+    font-size: 20px;
+    font-weight: 700;
 }
 
 .per-day-note {
-    margin-left: 6px;
-    margin-top: 5px;
-    font-weight: bold;
+    margin: 8px 0 18px;
+    font-weight: 600;
+}
+
+.calendar {
+    min-width: 0;
 }

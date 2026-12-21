@@ -193,37 +193,6 @@ function finishedQuantity(id) {
     calculateTotal();
 }
 
-function calculateTotal () {
-    let totalTickets = 0;
-
-    prizes.forEach(prize => {
-        totalTickets += prize.tickets * prize.quantity;
-    });
-
-    const requiredHours = totalTickets / tickets_per_hour;
-
-    const approvedHours = Number(
-        document.getElementById("approved-hours").value
-    ) || 0;
-
-    const remainingHours = Math.max(0, requiredHours - approvedHours);
-
-    document.getElementById("tickets-required").textContent = totalTickets;
-    document.getElementById("hours-required").textContent = `${requiredHours.toFixed(1)} hours`;
-    document.getElementById("remaining-hours").textContent = `${remainingHours.toFixed(1)} hours`;
-
-    const resultBox = document.querySelector(".calc-rslt");
-    resultBox.classList.toggle("goal-reached", totalTickets > 0 && remainingHours === 0);
-}
-
-const approvedInput = document.getElementById("approved-hours");
-
-approvedInput.addEventListener("keydown", event => {
-    if (["-", "+", "e", "E"].includes(event.key)) {
-        event.preventDefault();
-    }
-});
-
 const crossroads_start = new Date("2026-11-01T00:00:00");
 const crossroads_end = new Date("2027-02-28T23:59:59");
 const DAY_MS = 1000 * 60 * 60 * 24;
@@ -235,16 +204,285 @@ let viewDate = new Date()
 viewDate.setDate(1);
 viewDate.setHours(0, 0, 0, 0);
 
+function calculateTotal () {
+    let totalTickets = 0;
+
+    prizes.forEach(prize => {
+        totalTickets += (Number(prize.tickets) || 0) *
+                        (Number(prize.quantity) || 0);
+    });
+
+    const requiredHours = tickets_per_hour > 0
+        ? totalTickets / tickets_per_hour
+        : 0;
+
+    const approvedHours = Math.max(
+        0,
+        Number(approvedInput.value) || 0
+    );
+
+    const remainingHours = Math.max(0, requiredHours - approvedHours);
+
+    document.getElementById("tickets-required").textContent = totalTickets;
+    document.getElementById("hours-required").textContent = `${requiredHours.toFixed(1)} hours`;
+    document.getElementById("remaining-hours").textContent = `${remainingHours.toFixed(1)} hours`;
+
+    const resultBox = document.querySelector(".calc-rslt");
+
+    if (resultBox) {
+        resultBox.classList.toggle(
+            "goal-reached",
+            totalTickets > 0 && remainingHours === 0
+        );
+    }
+    updatePerDay(remainingHours);
+}
+
+const approvedInput = document.getElementById("approved-hours");
+
+approvedInput.addEventListener("keydown", event => {
+    if (["-", "+", "e", "E"].includes(event.key)) {
+        event.preventDefault();
+    }
+});
+
+approvedInput.addEventListener("input", () => {
+    if (approvedInput.value !== "" && Number(approvedInput.value) < 0) {
+        approvedInput.value = 0;
+    }
+
+    calculateTotal();
+});
+
+function atMidnight(date) {
+    const copy = new Date(date);
+    copy.setHours(0, 0, 0, 0);
+    return copy;
+}
+
+function calendarDayNumber(date) {
+    return Date.UTC(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    ) / DAY_MS;
+}
+
+function updatePerDay(remainingHours) {
+    const today = atMidnight(new Date());
+    const startLimit = atMidnight(crossroads_start);
+    const endLimit = atMidnight(crossroads_end);
+
+    const earliest = new Date(Math.max(today.getTime(), startLimit.getTime()));
+    const hasAvailableDays = earliest <= endLimit;
+
+    if (hasAvailableDays) {
+        if (selectedStart === null || selectedEnd === null) {
+            selectedStart = new Date(earliest);
+            selectedEnd = new Date(endLimit);
+        }
+
+        if (selectedStart < earliest) {
+            selectedStart = new Date(earliest);
+        }
+
+        if (selectedEnd > endLimit) {
+            selectedEnd = new Date(endLimit);
+        }
+
+        if (selectedEnd < selectedStart) {
+            selectedEnd = new Date(selectedStart);
+        }
+    }
+
+    const daysToCode = hasAvailableDays
+        ? calendarDayNumber(selectedEnd) -
+          calendarDayNumber(selectedStart) + 1
+        : 0;
+
+    const hoursPerDay = daysToCode > 0
+        ? remainingHours / daysToCode
+        : 0;
+
+    document.getElementById("hours-per-day").textContent =
+        daysToCode > 0 ? hoursPerDay.toFixed(1) : "—";
+
+    document.getElementById("days-to-code").textContent = daysToCode;
+
+    const hint = document.getElementById("calendar-hint");
+    const formatDate = date => date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+
+    if (!hasAvailableDays) {
+        hint.textContent = "No coding days remain before Crossroads ends.";
+    } else if (choosingEnd) {
+        hint.textContent =
+            `Start: ${formatDate(selectedStart)}. Now choose an end date.`;
+    } else {
+        hint.textContent =
+            `${formatDate(selectedStart)} – ${formatDate(selectedEnd)}. ` +
+            "Click a day to choose a new range.";
+    }
+
+    renderCalendar(today, earliest, endLimit);
+}
+
+function renderCalendar(today, earliest, latest) {
+    const grid = document.getElementById("calendar-grid");
+    const title = document.getElementById("calendar-title");
+
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+
+    title.textContent = viewDate.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+    });
+
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    grid.innerHTML = "";
+
+    for (let i = 0; i < firstWeekday; i++) {
+        grid.appendChild(document.createElement("div"));
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const dayDate = atMidnight(date);
+        const available = dayDate >= earliest && dayDate <= latest;
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.classList.add("cal-day");
+        cell.textContent = day;
+        cell.disabled = !available;
+
+        cell.setAttribute("aria-label", date.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        }));
+
+        const inRange = available &&
+            selectedStart !== null &&
+            selectedEnd !== null &&
+            dayDate >= selectedStart &&
+            dayDate <= selectedEnd;
+
+        cell.setAttribute("aria-pressed", String(inRange));
+
+        if (inRange) {
+            cell.classList.add("coding");
+
+            if (
+                dayDate.getTime() === selectedStart.getTime() ||
+                dayDate.getTime() === selectedEnd.getTime()
+            ) {
+                cell.classList.add("range-edge");
+            }
+        }
+
+        if (!available) {
+            cell.classList.add("unavailable");
+        } else {
+            cell.classList.add("clickable");
+
+            cell.addEventListener("click", () => {
+                if (!choosingEnd || dayDate < selectedStart) {
+                    selectedStart = new Date(dayDate);
+                    selectedEnd = new Date(dayDate);
+                    choosingEnd = true;
+                } else {
+                    selectedEnd = new Date(dayDate);
+                    choosingEnd = false;
+                }
+
+                calculateTotal();
+            });
+        }
+
+        grid.appendChild(cell);
+
+    }
+
+    const firstMonth = new Date(
+        earliest.getFullYear(),
+        earliest.getMonth(),
+        1
+    );
+
+    const lastMonth = new Date(
+        latest.getFullYear(),
+        latest.getMonth(),
+        1
+    );
+
+    document.getElementById("prev-month").disabled =
+        viewDate <= firstMonth;
+
+    document.getElementById("next-month").disabled =
+        viewDate >= lastMonth;
+}
+
 function updateCrossroadsStatus() {
     const now = new Date();
-
     const totalMs = crossroads_end - crossroads_start;
     const elapsedMs = now - crossroads_start;
 
-    const daysLeft = Math.max(0, Math.ceil((crossroads_end - now) / DAY_MS));
+    const daysLeft = Math.max(
+        0,
+        Math.ceil((crossroads_end - now) / DAY_MS)
+    );
 
-    const percent = Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100));
+    const percent = totalMs > 0
+        ? Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100))
+        : 0;
 
-    document.getElementById("days-remaining").textContent = daysLeft;
-    document.getElementById("progress-label").textContent = `${percent.toFixed(0)}% of Crossroads complete`;
+    const daysEl = document.getElementById("days-remaining");
+    const labelEl = document.getElementById("progress-label");
+    const progressFill = document.getElementById("progress-fill");
+
+    if (daysEl) daysEl.textContent = daysLeft;
+    if (labelEl) {
+        labelEl.textContent = `${percent.toFixed(0)}% of Crossroads complete`;
+    }
+    if (progressFill) {
+        progressFill.style.width = `${percent}%`;
+    }
 }
+
+document.getElementById("prev-month").addEventListener("click", () => {
+    viewDate = new Date(
+        viewDate.getFullYear(),
+        viewDate.getMonth() - 1,
+        1
+    );
+    calculateTotal();
+});
+
+document.getElementById("next-month").addEventListener("click", () => {
+    viewDate = new Date(
+        viewDate.getFullYear(),
+        viewDate.getMonth() + 1,
+        1
+    );
+    calculateTotal();
+});
+
+
+showPrizes();
+
+updateCrossroadsStatus();
+calculateTotal();
+
+setInterval(() => {
+    updateCrossroadsStatus();
+    calculateTotal();
+}, 60 * 60 * 1000);
+
