@@ -359,7 +359,7 @@ body {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    height: 570px;
+    height: fit-content;
     margin-top: 50px;
     background: linear-gradient(180deg, rgb(239, 228, 219) 0%, rgb(239, 228, 219) 3%, whitesmoke 5%, whitesmoke 45%, #ebf1ff 55%, #ebf1ff 75%, whitesmoke 85%, whitesmoke 95%, rgb(239, 228, 219) 97%, rgb(239, 228, 219) 100%);
     padding: 20px;
@@ -562,4 +562,8 @@ body {
 
 .calendar {
     min-width: 0;
+}
+
+.calc {
+    filter: drop-shadow(0 5px 12px rgba(49, 49, 49, 0.3));
 }

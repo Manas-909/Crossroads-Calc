@@ -1,30 +1,100 @@
 const prizes = [
     {
         id: 1,
-        name: "guak grant",
-        tickets: 20,
-        image: "assets/guaks_grant.webp",
+        name: "Guac's Feet picture",
+        tickets: 300,
+        image: "assets/guac-feet.jpg",
         quantity: 0
     },
     {
         id: 2,
-        name: "rog ally",
-        tickets: 50,
-        image: "assets/rog_ally.jpg",
+        name: "Apple USB-C dongle",
+        tickets: 62,
+        image: "assets/apple-usb-dongle.png",
         quantity: 0
     },
     {
         id: 3,
-        name: "Logitech mouse",
-        tickets: 100,
-        image: "assets/logitech-mx-master-3s.webp",
+        name: "Anbernic RG35XX H",
+        tickets: 396,
+        image: "assets/anbernic-rg35xxh.avif",
         quantity: 0
     },
     {
         id: 4,
-        name: "Aula keyboard",
-        tickets: 30,
-        image: "assets/aula-f75-keyboard.webp",
+        name: "Aseprite",
+        tickets: 100,
+        image: "assets/aseprite.webp",
+        quantity: 0
+    },
+    {
+        id: 5,
+        name: "Moondrop Chu III",
+        tickets: 100,
+        image: "assets/moondrop-chu.webp",
+        quantity: 0
+    },
+    {
+        id: 6,
+        name: "Crinacle Zero",
+        tickets: 164,
+        image: "assets/crinacle-zero.webp",
+        quantity: 0
+    },
+    {
+        id: 7,
+        name: "Koss Porta Pro",
+        tickets: 293,
+        image: "assets/koss-porta-pro.avif",
+        quantity: 0
+    },
+    {
+        id: 8,
+        name: "REAPER Licence",
+        tickets: 300,
+        image: "assets/reaper-licence.jpg",
+        quantity: 0
+    },
+    {
+        id: 9,
+        name: "Retroid Pocket 5",
+        tickets: 531,
+        image: "assets/retroid-pocket5.png",
+        quantity: 0
+    },
+    {
+        id: 10,
+        name: "Duolingo Test Voucher",
+        tickets: 349,
+        image: "assets/duolingo-test.webp",
+        quantity: 0
+    },
+    {
+        id: 11,
+        name: "Chess.com Diamond (1 year)",
+        tickets: 503,
+        image: "assets/chess-diamond.png",
+        quantity: 0
+    },
+    {
+        id: 12,
+        name: "Sony WH 1000XM5",
+        tickets: 1777,
+        image: "assets/sony-wh1000xm5.avif",
+        quantity: 0
+    },
+    {
+        id: 13,
+        name: "Akai MPK Mini",
+        tickets: 660,
+        image: "assets/akai-mpk-mini.jpg",
+        quantity: 0
+    },
+    {
+        id: 14,
+        name: "XPPen Artist 12",
+        tickets: 704,
+        image: "assets/xppen-artist12.jpg",
         quantity: 0
     },
 
