@@ -279,7 +279,7 @@ body {
 
 .ticket-input {
     box-sizing: border-box;
-    width: 64px;
+    width: 5ch;
     min-width: 0;
     padding: 4px 6px;
     border: 1px solid #1a1a1a;

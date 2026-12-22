@@ -97,6 +97,77 @@ const prizes = [
         image: "assets/xppen-artist12.jpg",
         quantity: 0
     },
+    {
+        id: 15,
+        name: "GUAC GRANT",
+        tickets: 120,
+        image: "assets/guac-grant.png",
+        quantity: 0
+    },
+    {
+        id: 16,
+        name: "BLAHAJ",
+        tickets: 140,
+        image: "assets/blahaj.jpg",
+        quantity: 0
+    },
+    {
+        id: 17,
+        name: "$600 in Amp",
+        tickets: 900,
+        image: "assets/amp-credit.jpg",
+        quantity: 0
+    },
+    {
+        id: 18,
+        name: "Rog Ally",
+        tickets: 2720,
+        image: "assets/rog-ally.jpg",
+        quantity: 0
+    },
+    {
+        id: 19,
+        name: "Kindle Paperwhite",
+        tickets: 1090,
+        image: "assets/kindle.jpg",
+        quantity: 0
+    },
+    {
+        id: 20,
+        name: "Nothing Headphone",
+        tickets: 1518,
+        image: "assets/nothing-headphones.webp",
+        quantity: 0
+    },
+    {
+        id: 21,
+        name: "Teenage Engineering",
+        tickets: 2354,
+        image: "assets/teenage-engineering.webp",
+        quantity: 0
+    },
+    {
+        id: 22,
+        name: "Nothing",
+        tickets: 1,
+        image: "assets/nothing.webp",
+        quantity: 0
+    },
+    {
+        id: 23,
+        name: "SOLDR Kit",
+        tickets: 1735,
+        image: "assets/soldr-kit.webp",
+        quantity: 0
+    },
+    {
+        id: 24,
+        name: "Fusion Reactor",
+        tickets: 200000000,
+        image: "assets/fussion-reactor.jpg",
+        quantity: 0
+    },
+
 
 ];
 
@@ -142,7 +213,7 @@ function showPrizes() {
                         <img src="assets/crossroads-logo.webp" alt="image" class="tickets-icon">
                         <input type="number" class="ticket-input" min="0" step="1"
                             value="${prize.tickets}"
-                            oninput="updateTickets(${prize.id}, this.value)"
+                            oninput="resizeTicketInput(this); updateTickets(${prize.id}, this.value)"
                             onblur="resetEmptyTickets(this, ${prize.id})">
                     </p>
 
@@ -156,7 +227,9 @@ function showPrizes() {
             `;
 
             body.appendChild(card);
-            updateContols(prize)
+            resizeTicketInput(card.querySelector(".ticket-input"));
+
+            updateContols(prize);
         });
 
         prizesGrid.appendChild(carriage);
@@ -192,6 +265,11 @@ function updateTickets(id, newValue) {
     prize.tickets = Math.max(0, Math.floor(Number(newValue)) || 0);
 
     calculateTotal();
+}
+
+function resizeTicketInput(input) {
+    const digits = String(input.value || "0").length;
+    input.style.width = `${Math.max(5, digits + 4)}ch`;
 }
 
 function resetEmptyTickets(input, id) {
