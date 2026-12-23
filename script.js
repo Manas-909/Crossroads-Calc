@@ -167,6 +167,160 @@ const prizes = [
         image: "assets/fussion-reactor.jpg",
         quantity: 0
     },
+    {
+        id: 25,
+        name: "Pebble Time 2",
+        tickets: 1325,
+        image: "assets/pebble-watch.webp",
+        quantity: 0
+    },
+    {
+        id: 26,
+        name: "Laptop grant",
+        tickets: 460,
+        image: "assets/laptop-grant.webp",
+        quantity: 0
+    },
+    {
+        id: 27,
+        name: "Camera Grant",
+        tickets: 460,
+        image: "assets/camera-grant.jpg",
+        quantity: 0
+    },
+    {
+        id: 28,
+        name: "Logitech MX Master 3S",
+        tickets: 460,
+        image: "assets/logitech-mx-master-3s.webp",
+        quantity: 0
+    },
+    {
+        id: 29,
+        name: "AULA F75 keyboard",
+        tickets: 370,
+        image: "assets/aula-f75-keyboard.webp",
+        quantity: 0
+    },
+    {
+        id: 30,
+        name: "Bambu Lab A1 mini",
+        tickets: 1000,
+        image: "assets/bambu-lab-a1-mini.webp",
+        quantity: 0
+    },
+    {
+        id: 31,
+        name: "Domain & hosting grant",
+        tickets: 45,
+        image: "assets/domain-hosting-grant.webp",
+        quantity: 0
+    },
+    {
+        id: 32,
+        name: "Kick Start Lockpick Set",
+        tickets: 165,
+        image: "assets/lockpick-set.jpg",
+        quantity: 0
+    },
+    {
+        id: 33,
+        name: "Minecraft (Java & Bedrock)",
+        tickets: 135,
+        image: "assets/minecraft-java-bedrock.webp",
+        quantity: 0
+    },
+    {
+        id: 34,
+        name: "YubiKey 5C NFC",
+        tickets: 335,
+        image: "assets/yubikey-5c-nfc.webp",
+        quantity: 0
+    },
+    {
+        id: 35,
+        name: "PICO-8",
+        tickets: 70,
+        image: "assets/pico-8.webp",
+        quantity: 0
+    },
+    {
+        id: 36,
+        name: "Rubber duck",
+        tickets: 90,
+        image: "assets/rubber-duck.webp",
+        quantity: 0
+    },
+    {
+        id: 37,
+        name: "CMF Buds 2 Plus",
+        tickets: 320,
+        image: "assets/cmf-buds-2-plus.webp",
+        quantity: 0
+    },
+    {
+        id: 38,
+        name: "Factorio",
+        tickets: 160,
+        image: "assets/factoria.webp",
+        quantity: 0
+    },
+    {
+        id: 39,
+        name: "Drawing tablet",
+        tickets: 180,
+        image: "assets/drawing-tablet.webp",
+        quantity: 0
+    },
+    {
+        id: 40,
+        name: "PC parts grant",
+        tickets: 230,
+        image: "assets/pc-parts-grant.webp",
+        quantity: 0
+    },
+    {
+        id: 41,
+        name: "3D printing grant",
+        tickets: 115,
+        image: "assets/3d-printing-grant.webp",
+        quantity: 0
+    },
+    {
+        id: 42,
+        name: "PineTime",
+        tickets: 240,
+        image: "assets/pinetime.webp",
+        quantity: 0
+    },
+    {
+        id: 43,
+        name: "microSD card (128GB)",
+        tickets: 180,
+        image: "assets/microsd-card-128gb.webp",
+        quantity: 0
+    },
+    {
+        id: 44,
+        name: "Nest resource doubler!",
+        tickets: 260,
+        image: "assets/nest-container.png",
+        quantity: 0
+    },
+    {
+        id: 45,
+        name: "Hardware & PCB grant",
+        tickets: 90,
+        image: "assets/hardware-pcb-grant.webp",
+        quantity: 0
+    },
+    {
+        id: 46,
+        name: "Pinecil soldering iron",
+        tickets: 240,
+        image: "assets/pinecil-soldering-iron.webp",
+        quantity: 0
+    },
 
 
 ];
