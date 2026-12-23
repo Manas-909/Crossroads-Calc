@@ -322,7 +322,6 @@ const prizes = [
         quantity: 0
     },
 
-
 ];
 
 const prizesGrid = document.getElementById("prize-grid");

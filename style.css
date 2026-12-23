@@ -566,3 +566,46 @@ body {
 .calc {
     filter: drop-shadow(0 5px 12px rgba(49, 49, 49, 0.3));
 }
+
+.help {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.help-btn {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: #dcaf9ace;
+    color: #ebf1ff;
+    font-weight: 700;
+    font-size: 16;
+    cursor: pointer;
+}
+
+.tooltip {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    left: 0;
+    width: min(350px, 80vw);
+    padding: 12px 16px;
+    border: 1px solid #1a1a1a;
+    border-radius: 10px;
+    background: #f3dccf;
+    color: #cccccc;
+    font-size: 15px;
+    line-height: 1.4;
+    filter: drop-shadow(0 5px 12px rgba(49, 49, 49, 0.2));
+    visibility: hidden;
+}
+
+.help:hover .tooltip,
+.help:focus-within .tooltip {
+    visibility: visible;
+}
