@@ -110,12 +110,12 @@ body {
 }
 
 .prize-image {
-    width: 100%;
+    width: 90%;
     border: none;
-    border-radius: 20px;
-    height: 160px;
+    object-fit: contain;
+    height: 86%;
+    border-radius: 30px;
     object-position: center;
-    padding: 8px;
     display: block;
     background-color: #ffffff;
 }
