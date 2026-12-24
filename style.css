@@ -6,9 +6,10 @@
 
 @font-face {
     font-family: "Gidole";
-    src: url("./assets/Gidole-Regular.ttf") format("ttf");
-    font-weight: 100 900;
+    src: url("./assets/Gidole-Regular.ttf") format("truetype");
+    font-weight: 400;
     font-style: normal;
+    font-display: swap;
 }
 
 body {
@@ -110,8 +111,9 @@ body {
 
 .prize-image {
     width: 100%;
+    border: none;
+    border-radius: 20px;
     height: 160px;
-    object-fit: contain;
     object-position: center;
     padding: 8px;
     display: block;
@@ -210,6 +212,10 @@ body {
     font-weight: 700;
     font-size: 17px;
     cursor: pointer;
+}
+
+.toolbar-btn:hover {
+    background-color: #f6e29fcd;
 }
 
 .carriage {
@@ -471,7 +477,7 @@ body {
 .calc-nav {
     width: 40px;
     height: 40px;
-    border: 1px solid #b9b9b9;
+    border: 1px solid #6b6b6bc4;
     border-radius: 8px;
     background-color: #f9db9a;
     color: #232323;
@@ -585,6 +591,10 @@ body {
     cursor: pointer;
 }
 
+.help-btn:hover {
+    opacity: 0.55;
+}
+
 .tooltip {
     position: absolute;
     z-index: 5;
@@ -616,7 +626,6 @@ body {
 .btn-wrap {
     display: flex;
     align-items: end;
-    border: 1px solid #040606;
     justify-content: space-between;
     padding-bottom: 5px;
 }
