@@ -325,7 +325,7 @@ const prizes = [
 ];
 
 const prizesGrid = document.getElementById("prize-grid");
-const tickets_per_hour = 10;
+const tickets_per_hour = 30;
 
 function showPrizes() {
     prizesGrid.innerHTML = "";

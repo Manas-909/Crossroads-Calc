@@ -24,9 +24,21 @@
         <div class="prizes">
             <div class="prizes-header">
                 <h2>What are you aiming for?</h2>
-                <button class="toolbar-btn" id="btnToggleAll" onclick="toggleAllCards()">
-                    Open all
-                </button>
+                <div class="btn-wrap">
+                    <button class="toolbar-btn" id="btnToggleAll" onclick="toggleAllCards()">
+                        Open all
+                    </button>
+                    <span class="help">
+                        <button class="help-btn" type="button">
+                            ?
+                        </button>
+
+                        <span class="tooltip" id="calc-help" role="tooltip">
+                            You can edit the prices of each item to account for any discounts and different regional pricing.
+                        </span>
+
+                    </span>
+                </div>
             </div>
             <div class="prize-grid" id="prize-grid">
 
@@ -55,7 +67,7 @@
                             </button>
 
                             <span class="tooltip" id="calc-help" role="tooltip">
-                                Do you have any approved projects.    
+                                Enter the hours approved on your Crossroads ships if you have any.
                             </span>
 
                         </span>
@@ -67,7 +79,18 @@
                     </div>
                 </div>
                 <div class="calc-right">
-                    <h2>Per Day</h2>
+                    <h2>Per Day
+                        <span class="help">
+                            <button class="help-btn" type="button">
+                                ?
+                            </button>
+
+                            <span class="tooltip" id="calc-help" role="tooltip">
+                                You can choose a custom range of days to code by clicking on dates to first select a start date and then an end date.
+                            </span>
+
+                        </span>
+                    </h2>
 
                     <div class="per-day">
                         <span id="hours-per-day">0.0</span>
