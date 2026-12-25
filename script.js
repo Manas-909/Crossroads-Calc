@@ -758,6 +758,24 @@ function updateCrossroadsStatus() {
     }
 }
 
+function updateTrainProgress() {
+    const route = document.querySelector(".train");
+    const trainImage = route?.querySelector("img");
+    if (!route || !trainImage) return;
+
+    const duration = crossroads_end - crossroads_start;
+    const progress = duration > 0
+        ? Math.max(0, Math.min(1, (Date.now() - crossroads_start) / duration))
+        : 1;
+
+    const visualWidth = trainImage.getBoundingClientRect().width;
+    const startX = -visualWidth;
+    const endX = route.clientWidth - visualWidth;
+    const x = startX + (endX - startX) * progress;
+
+    trainImage.style.left = `${x}px`;
+}
+
 document.getElementById("prev-month").addEventListener("click", () => {
     viewDate = new Date(
         viewDate.getFullYear(),
@@ -779,11 +797,14 @@ document.getElementById("next-month").addEventListener("click", () => {
 
 showPrizes();
 
-updateCrossroadsStatus();
-calculateTotal();
+window.addEventListener("load", updateTrainProgress);
+window.addEventListener("resize", updateTrainProgress);
+
+updateTrainProgress();
 
 setInterval(() => {
     updateCrossroadsStatus();
+    updateTrainProgress();
     calculateTotal();
 }, 60 * 60 * 1000);
 
