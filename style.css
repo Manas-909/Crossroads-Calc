@@ -95,12 +95,11 @@ body {
 }
 
 .train {
-    border: 1px solid #040606;
     position: absolute;
     left: 7%;
     right: 45%;
     top: 62%;
-    height: clamp(70px, 9vw, 100px);
+    height: clamp(80px, 10vw, 115px);
     overflow: hidden;
     z-index: 2;
     transform: translateY(-100%);
@@ -115,7 +114,7 @@ body {
 }
 
 .train img {
-    scale: 1.35;
+    scale: 1.55;
     position: absolute;
     left: 0;
     bottom: 0;

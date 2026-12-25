@@ -765,7 +765,10 @@ function updateTrainProgress() {
 
     const duration = crossroads_end - crossroads_start;
     const progress = duration > 0
-        ? Math.max(0, Math.min(1, (Date.now() - crossroads_start) / duration))
+        ? Math.max(0, Math.min(
+            1,
+            (Date.now() - crossroads_start.getTime()) / duration
+        ))
         : 1;
 
     const visualWidth = trainImage.getBoundingClientRect().width;
@@ -798,8 +801,7 @@ document.getElementById("next-month").addEventListener("click", () => {
 showPrizes();
 
 window.addEventListener("load", updateTrainProgress);
-window.addEventListener("resize", updateTrainProgress);
-
+window.addEventListener("resize", () => updateTrainProgress());
 updateTrainProgress();
 
 setInterval(() => {
