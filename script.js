@@ -771,6 +771,9 @@ function updateTrainProgress() {
         ))
         : 1;
 
+    const percent = document.getElementById("counter");
+    percent.textContent = `${Math.round(progress * 100)}%`;
+    
     const visualWidth = trainImage.getBoundingClientRect().width;
     const startX = -visualWidth;
     const endX = route.clientWidth - visualWidth;

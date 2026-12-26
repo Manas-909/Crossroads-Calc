@@ -126,6 +126,18 @@ body {
     transition: left 1.5s ease;
 }
 
+.counter {
+    position: absolute;
+    left: 29%;
+    bottom: 27%;
+    color: rgba(240, 255, 255, 0.747);
+    z-index: 5;
+}
+
+.counter h2 {
+    font-family: "Gidole";
+}
+
 .prize-grid {
     display: flex;
     flex-direction: column;
@@ -263,10 +275,12 @@ body {
     font-weight: 700;
     font-size: 17px;
     cursor: pointer;
+    transition: transform 200ms ease;
 }
 
 .toolbar-btn:hover {
-    background-color: #f6e29fcd;
+    background-color: #f3e6bae5;
+    transform: translateY(-1px);
 }
 
 .carriage {
