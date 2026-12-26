@@ -15,6 +15,13 @@
 body {
     background-color: #77c8eb;
     font-family: Arial, sans-serif;
+
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("./assets/background.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% auto;
 }
 
 .container {
@@ -89,8 +96,8 @@ body {
 
 .crossroads-timeline {
     position: relative;
-    margin-bottom: 45px;
-    margin-top: 10px;
+    margin-bottom: 60px;
+    margin-top: 70px;
     filter: drop-shadow(0 8px 12px rgba(57, 56, 56, 0.50));
 }
 
@@ -645,6 +652,7 @@ body {
 .help-btn {
     display: grid;
     place-items: center;
+    margin-bottom: 3px;
     width: 17px;
     height: 17px;
     border: 1px solid #6b6b6b9f;
@@ -657,7 +665,7 @@ body {
 }
 
 .help-btn:hover {
-    opacity: 0.55;
+    opacity: 0.65;
 }
 
 .tooltip {
