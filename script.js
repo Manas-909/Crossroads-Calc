@@ -779,6 +779,39 @@ function updateTrainProgress() {
     trainImage.style.left = `${x}px`;
 }
 
+function startTrainFromLeft() {
+    const route = document.querySelector(".train");
+    const trainImage = route?.querySelector("img");
+    if (!route || !trainImage) return;
+
+    const placeAndMove = () => {
+        const width = trainImage.getBoundingClientRect().width;
+
+        // Put it offscreen first, without animating.
+        trainImage.style.transition = "none";
+        trainImage.style.left = `${-width}px`;
+        void trainImage.offsetWidth; // force the browser to apply this position
+
+        // Then animate to its current date-based position.
+        requestAnimationFrame(() => {
+            trainImage.style.transition = "";
+            updateTrainProgress();
+        });
+    };
+
+    if (trainImage.complete && trainImage.naturalWidth > 0) {
+        placeAndMove();
+    } else {
+        trainImage.addEventListener("load", placeAndMove, { once: true });
+    }
+}
+
+if (document.readyState === "complete") {
+    startTrainFromLeft();
+} else {
+    window.addEventListener("load", startTrainFromLeft, { once: true });
+}
+
 document.getElementById("prev-month").addEventListener("click", () => {
     viewDate = new Date(
         viewDate.getFullYear(),
@@ -800,9 +833,13 @@ document.getElementById("next-month").addEventListener("click", () => {
 
 showPrizes();
 
-window.addEventListener("load", updateTrainProgress);
+if (document.readyState === "complete") {
+    startTrainFromLeft();
+} else {
+    window.addEventListener("load", startTrainFromLeft, { once: true });
+}
+
 window.addEventListener("resize", () => updateTrainProgress());
-updateTrainProgress();
 
 setInterval(() => {
     updateCrossroadsStatus();

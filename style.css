@@ -116,14 +116,14 @@ body {
 .train img {
     scale: 1.55;
     position: absolute;
-    left: 0;
+    left: -100%;
     bottom: 0;
     display: block;
     width: min(520px, 52vw);
     max-width: 100%;
     height: auto;
     transform-origin: left bottom;
-    transition: left 0.8s ease;
+    transition: left 1.5s ease;
 }
 
 .prize-grid {
