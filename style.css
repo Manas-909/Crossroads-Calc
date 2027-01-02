@@ -38,14 +38,6 @@ body {
     flex-direction: row;
 }
 
-.sign {
-    width: 250px;
-    position: absolute;
-    top: -9%;
-    right: 21.7%;
-    z-index: -1;
-}
-
 .header-top {
     width: 100%;
     display: flex;
@@ -108,7 +100,6 @@ body {
 }
 
 .crossroads-timeline {
-    border: 1px solid #040606;
     position: relative;
     margin-bottom: 120px;
     filter: drop-shadow(0 8px 12px rgba(57, 56, 56, 0.50));
