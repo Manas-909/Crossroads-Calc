@@ -35,7 +35,6 @@ body {
     display: flex;
     text-align: left;
     margin-bottom: 40px;
-    margin-top: 30px;
     flex-direction: row;
 }
 
@@ -62,10 +61,25 @@ body {
 }
 
 .navs {
+    position: relative;
+    isolation: isolate;
+    flex: 0 1 280px;
+    min-width: 200px;
+    aspect-ratio: 190 / 90;
     display: flex;
     align-items: center;
-    gap: 30px;
-    margin-right: 24px;
+    justify-content: space-evenly;
+}
+
+.navs::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -67px;
+    left: 0;
+    right: 0;
+    height: calc(100% + 35px);
+    background: url("./assets/crossroads-sign.webp") center / 100% 100% no-repeat;
 }
 
 .navs a {
@@ -94,9 +108,9 @@ body {
 }
 
 .crossroads-timeline {
+    border: 1px solid #040606;
     position: relative;
-    margin-bottom: 60px;
-    margin-top: 70px;
+    margin-bottom: 120px;
     filter: drop-shadow(0 8px 12px rgba(57, 56, 56, 0.50));
 }
 
@@ -142,7 +156,7 @@ body {
 }
 
 .counter h2 {
-    size: 1vh;
+    font-size: 60;
     font-family: "Gidole";
 }
 
